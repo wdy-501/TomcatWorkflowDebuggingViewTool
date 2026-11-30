@@ -133,7 +133,15 @@ collector 健康检查应返回 `{"status":"UP"}`。
 
 ### 5.1 一条命令启动自己的应用
 
-Windows：
+源码仓库的批处理位于 `scripts\TraceBoard.cmd`；便携包根目录才有 `TraceBoard.cmd`。
+
+Windows（源码仓库根目录）：
+
+```bat
+scripts\TraceBoard.cmd run --jar "C:\path\to\your-app.jar" --java "C:/Program Files/Java/jdk-21/bin/java.exe"
+```
+
+便携包解压后：
 
 ```bat
 TraceBoard.cmd run --jar "C:\path\to\your-app.jar" --java "C:/Program Files/Java/jdk-21/bin/java.exe"
@@ -175,7 +183,7 @@ java -jar server/launcher/target/traceboard-launcher-1.0.0.jar \
 三个端口同时自定义示例：
 
 ```bat
-TraceBoard.cmd run --jar "C:\path\to\your-app.jar" --java "C:/Program Files/Java/jdk-21/bin/java.exe" ^
+scripts\TraceBoard.cmd run --jar "C:\path\to\your-app.jar" --java "C:/Program Files/Java/jdk-21/bin/java.exe" ^
   --port 18084 --collector-port 8602 --ui-port 5174
 ```
 
@@ -454,7 +462,7 @@ java \
 
 | 现象 | 检查 |
 |---|---|
-| `TraceBoard.cmd` 找不到 launcher | 先构建 launcher，或使用便携包 |
+| `TraceBoard.cmd` 找不到 launcher | 源码仓库必须运行 `scripts\TraceBoard.cmd`；便携包根目录才直接运行 `TraceBoard.cmd`。找不到 launcher 时先构建 launcher |
 | 应用没启动 | `--java` 是否匹配应用 JDK；看 `work/logs/<session>-app.log` |
 | 只有 Controller，没有 Service/Mapper | `INCLUDE=` 是否是业务包；Mapper 是否被 MyBatis 代理；看 agent 日志 |
 | 自动扫包太吵 | `--exclude com.myapp.model`，或界面过滤 |

@@ -9,7 +9,7 @@ TraceBoard 是一个本地、只读的 Java 全链路调试工具。它把一次
 
 ## 功能
 
-- **一条命令启动**：`TraceBoard.cmd run --jar your-app.jar` 自动启动 collector、workbench 和你的应用。
+- **一条命令启动**：源码用 `scripts\TraceBoard.cmd run --jar your-app.jar`；便携包根目录用 `TraceBoard.cmd run ...`。它会自动启动 collector、workbench 和你的应用。
 - **自动包推断**：从 Spring Boot JAR 的 `Start-Class` 推断业务包并自动插桩；支持 `--include` / `--exclude` / `--include-method` 收窄。
 - **真实链路**：Controller → Service → Mapper → SQL，保留节点父子关系、耗时、线程和异常类型。
 - **值摘要**：参数、返回值、Map 请求体和普通 DTO 的字段值；不调用 getter/toString。
@@ -61,11 +61,13 @@ workbench/dist/
 
 ### 2. 启动自己的应用
 
-Windows：
+Windows（源码仓库根目录）：
 
 ```bat
-TraceBoard.cmd run --jar "C:\path\to\your-app.jar" --java "C:/Program Files/Java/jdk-21/bin/java.exe"
+scripts\TraceBoard.cmd run --jar "C:\path\to\your-app.jar" --java "C:/Program Files/Java/jdk-21/bin/java.exe"
 ```
+
+便携包解压后则在包根目录运行 `TraceBoard.cmd`（不要再加 `scripts\`）。
 
 跨平台：
 
@@ -98,7 +100,7 @@ java -jar server/launcher/target/traceboard-launcher-1.0.0.jar \
 三个端口可同时自定义，例如：
 
 ```bat
-TraceBoard.cmd run --jar "C:\path\to\your-app.jar" --java "C:/Program Files/Java/jdk-21/bin/java.exe" ^
+scripts\TraceBoard.cmd run --jar "C:\path\to\your-app.jar" --java "C:/Program Files/Java/jdk-21/bin/java.exe" ^
   --port 18084 --collector-port 8602 --ui-port 5174
 ```
 

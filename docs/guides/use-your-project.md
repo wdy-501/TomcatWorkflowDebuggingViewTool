@@ -1,6 +1,8 @@
 # 用 TraceBoard 调试自己的 Spring Boot 项目
 
 > TraceBoard 1.0.0 通用模式｜Spring Boot 2.x/3.x｜JDK 8/17/21｜Spring MVC + MyBatis｜2026-11-26
+>
+> 源码仓库的 `TraceBoard.cmd` 位于 `scripts\TraceBoard.cmd`；便携包根目录才直接使用 `TraceBoard.cmd`。
 
 ## 1. 一条命令
 
