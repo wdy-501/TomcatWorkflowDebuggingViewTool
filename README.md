@@ -82,6 +82,8 @@ java -jar server/launcher/target/traceboard-launcher-1.0.0.jar \
 - 我的应用：`http://127.0.0.1:5173/#app`（默认 UI 端口；内嵌你的服务）
 - 追踪台：`http://127.0.0.1:5173/#board`（默认 UI 端口；自动选择最新会话）
 
+> **内嵌页显示“127.0.0.1 拒绝了我们的连接请求”**：通常不是 TraceBoard 采集失败，而是目标应用启动较慢，iframe 在 Tomcat 就绪前先加载了。刷新工作台或点“在新窗口打开应用”即可；下次启动可加 `--health http://127.0.0.1:8080/`（或真实健康地址），让 launcher 等应用就绪后再打开。
+
 常用参数：
 
 ```text

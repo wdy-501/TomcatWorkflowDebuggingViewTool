@@ -464,6 +464,7 @@ java \
 |---|---|
 | `TraceBoard.cmd` 找不到 launcher | 源码仓库必须运行 `scripts\TraceBoard.cmd`；便携包根目录才直接运行 `TraceBoard.cmd`。找不到 launcher 时先构建 launcher |
 | 应用没启动 | `--java` 是否匹配应用 JDK；看 `work/logs/<session>-app.log` |
+| 内嵌页显示“127.0.0.1 拒绝了我们的连接请求” | 应用启动慢于 iframe 加载。刷新工作台或“在新窗口打开应用”；下次加 `--health http://127.0.0.1:8080/`（或真实健康地址）等待就绪 |
 | 只有 Controller，没有 Service/Mapper | `INCLUDE=` 是否是业务包；Mapper 是否被 MyBatis 代理；看 agent 日志 |
 | 自动扫包太吵 | `--exclude com.myapp.model`，或界面过滤 |
 | 没有 EXACT | 是否接入 SDK；`traceparent` 与 `X-TraceBoard-Click` 是否同源发送 |

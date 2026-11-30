@@ -132,6 +132,7 @@ collector 先启动；JDK8/17/21 应用都能挂载 agent。工作台输入 `s_m
 |---|---|
 | `run` 启动失败/找不到 launcher | 先构建 `server/launcher`；或使用便携包内的 `TraceBoard.cmd` |
 | 应用没启动 | 检查 `--java` 是否匹配 Spring Boot 版本（Boot2/JDK8、Boot3/JDK17+）；看 `work/logs/<session>-app.log` |
+| 我的应用显示“127.0.0.1 拒绝连接” | 应用比 iframe 慢启动；刷新工作台即可。下次加 `--health http://127.0.0.1:8080/` 让 launcher 等待应用就绪 |
 | 有 controller，没有 service/mapper | `INCLUDE=` 是否是应用主包；Mapper 是否在自动推断的业务包内；看 `generic_targets`/`generic_transformed` 日志 |
 | 自动扫包太吵 | `--exclude` 排除 DTO/model；或用 `--include-method` 精确采集 |
 | 没有 EXACT | 前端是否发 `traceparent` + `X-TraceBoard-Click`；`/ingest` 是否同源代理 |
