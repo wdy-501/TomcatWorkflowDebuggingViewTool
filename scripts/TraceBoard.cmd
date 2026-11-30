@@ -21,6 +21,6 @@ if not exist "%LAUNCHER%" (
   exit /b 1
 )
 
-"%JAVA_BIN%" -jar "%LAUNCHER%" run %*
+"%JAVA_BIN%" -jar "%LAUNCHER%" %*
 if errorlevel 1 pause
 endlocal
