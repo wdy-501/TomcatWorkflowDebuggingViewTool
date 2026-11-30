@@ -9,7 +9,9 @@ import MyAppPanel from "./components/MyAppPanel.vue";
 type TabId = "demo" | "app" | "board";
 
 const app = useAppStore();
-const staticDemo = window.__TRACEBOARD_STATIC_DEMO__ !== undefined;
+const staticDemo =
+  import.meta.env.VITE_STATIC_DEMO === "1" ||
+  window.__TRACEBOARD_STATIC_DEMO__ !== undefined;
 
 /** Only the static showcase build enables the demo; normal/package builds stay generic-only. */
 const demoEnabled = import.meta.env.VITE_ENABLE_DEMO === "1";

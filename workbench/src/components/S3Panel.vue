@@ -37,7 +37,9 @@ import {
 const props = withDefaults(defineProps<{ active?: boolean }>(), { active: true });
 
 const s3 = useS3Store();
-const staticDemoMode = isStaticDemoMode();
+// The static build must never fall back to live polling if demo-data.js is missing.
+const staticDemoMode =
+  import.meta.env.VITE_STATIC_DEMO === "1" || isStaticDemoMode();
 
 /** S4: selected graph node (detail drawer); selection is display-only. */
 const selectedSpanId = ref<string | null>(null);

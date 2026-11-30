@@ -12,6 +12,8 @@
 
 `site/traceboard/dist/` 已按正式 1.0.0 工作台重建并提交。Pages 工作流在 `site/traceboard/dist/` 或本工作流文件更新时自动部署，同时保留手动 `workflow_dispatch`；部署前会检查工作台入口 `<script type="module">` 和 `demo-data.js` 都存在。
 
+静态构建启用了 `VITE_STATIC_DEMO=1`：即使 `demo-data.js` 加载失败，工作台也不会回退到 live 模式，不会每 5 秒轮询 collector。
+
 ## 重新构建
 
 正式仓库不包含旧 demo 应用和 fixture 源文件，静态站点由开发归档中的旧构建输入生成。维护者如需重建：
