@@ -1,18 +1,18 @@
 # TraceBoard 1.0.0
 
-本项目最初是用于参加阿里云天池大赛AI大模型赛2026 Qoder 高校创造力大赛
-作品链接https://tianchi.aliyun.com/forum/post/1117639
-演示站点https://traceboard-32843bp8pzz.qoder.zone/
-GitHub演示站点https://wdy-501.github.io/TomcatWorkflowDebuggingViewTool/?spm=a2c22.21852664.0.0.40209582JUA7rj。
-本人完全不懂编程，此项目全程由Qoder选用模型deepseekV4.1-flash编程，欢迎大家自行改进修改或提出意见我使用ai继续改进。
+本项目最初是用于参加阿里云天池大赛 AI 大模型赛 2026 Qoder 高校创造力大赛  
+作品链接 https://tianchi.aliyun.com/forum/post/1117639  
+演示站点 https://traceboard-32843bp8pzz.qoder.zone/  
+GitHub 演示站点 https://wdy-501.github.io/TomcatWorkflowDebuggingViewTool/?spm=a2c22.21852664.0.0.40209582JUA7rj
+
+本人完全不懂编程，此项目全程由 Qoder 选用模型 deepseekV4.1-flash 编程，欢迎大家自行改进修改或提出意见，我使用 AI 继续改进。
+
 TraceBoard 是一个本地、只读的 Java 全链路调试工具。它把一次浏览器请求经过的 Controller、Service、MyBatis Mapper、SQL、参数/返回值、Map/DTO 请求体字段和异常放到同一棵树上，并给出可以回放的时间轴。没有采集到的内容会明确标记为缺口，不用假数据补齐。
 
 - 适用：Spring Boot 2.x / 3.x 可执行 JAR，JDK 8 / 17 / 21，Spring MVC + MyBatis。
 - 不适用：WebFlux、JPA/Hibernate SQL、外部 Tomcat WAR、动态 attach、行级局部变量。
 - 运行：全部服务只绑定 `127.0.0.1`；不重发请求、不写业务数据库、不上传数据。
 - 版本：`1.0.0`（2026-11-26）
-
-
 
 ## 功能
 
